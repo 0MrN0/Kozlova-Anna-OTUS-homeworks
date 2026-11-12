@@ -5,6 +5,8 @@ using Zenject;
 using Code.GameModes;
 using Code.Infrastructure.Inputs;
 using Code.Infrastructure.SaveLoad;
+using Code.Infrastructure.EventBus;
+using Code.Gameplay.ScoreSystem.Events;
 
 namespace Code.Infrastructure.Installers
 {
@@ -15,6 +17,8 @@ namespace Code.Infrastructure.Installers
         public override void InstallBindings()
         {
             DiInstaller.Install(Container);
+            EventBusInstaller.Install(Container);
+            ScoreEventsInstaller.Install(Container);
             SceneLoadingInstaller.Install(Container, _curtainPrefab);
             InputInstaller.Install(Container);
             GameModeInstaller.Install(Container);
