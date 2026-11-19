@@ -7,6 +7,7 @@ using Code.Infrastructure.Inputs;
 using Code.Infrastructure.SaveLoad;
 using Code.Infrastructure.EventBus;
 using Code.Gameplay.ScoreSystem.Events;
+using Code.Gameplay.UpgradeSystem.Events;
 
 namespace Code.Infrastructure.Installers
 {
@@ -19,6 +20,7 @@ namespace Code.Infrastructure.Installers
             DiInstaller.Install(Container);
             EventBusInstaller.Install(Container);
             ScoreEventsInstaller.Install(Container);
+            UpgradeEventsInstaller.Install(Container);
             SceneLoadingInstaller.Install(Container, _curtainPrefab);
             InputInstaller.Install(Container);
             GameModeInstaller.Install(Container);

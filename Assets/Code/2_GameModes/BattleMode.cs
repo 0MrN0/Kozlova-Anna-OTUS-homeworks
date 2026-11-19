@@ -34,7 +34,11 @@ namespace Code.GameModes
 
         private async UniTaskVoid EnterAsync()
         {
-            _saveLoadAggregate.ReadProgress();
+            if (_saveLoadAggregate.IsNeedLoadGame)
+                _saveLoadAggregate.ReadProgress();
+            else
+                _saveLoadAggregate.ResetProgress();
+
             await _sceneLoader.Load((int)GameScene.Battle);
             _modeDi.WarmUp();
             _curtain.Hide().Forget();

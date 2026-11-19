@@ -18,6 +18,7 @@ namespace Code.Gameplay.ScoreSystem
 
             _view.SetupScore(_storage.Score);
             _eventBus.Subscribe<ScoreChangedEvent>(OnScoreChanged);
+            _eventBus.Subscribe<ScoreRestoredEvent>(OnScoreRestored);
         }
 
         private void OnScoreChanged(ScoreChangedEvent evt)
@@ -25,9 +26,15 @@ namespace Code.Gameplay.ScoreSystem
             _view.SetupScoreWithAnimation(evt.Score);
         }
 
+        private void OnScoreRestored(ScoreRestoredEvent evt)
+        {
+            _view.SetupScore(evt.Score);
+        }
+
         public void Dispose()
         {
             _eventBus.Unsubscribe<ScoreChangedEvent>(OnScoreChanged);
+            _eventBus.Unsubscribe<ScoreRestoredEvent>(OnScoreRestored);
         }
     }
 }

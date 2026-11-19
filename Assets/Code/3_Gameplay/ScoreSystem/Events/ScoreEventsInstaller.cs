@@ -7,6 +7,7 @@ namespace Code.Gameplay.ScoreSystem.Events
         public override void InstallBindings()
         {
             Container.DeclareSignal<ScoreChangedEvent>();
+            Container.DeclareSignal<ScoreRestoredEvent>();
         }
     }
 }

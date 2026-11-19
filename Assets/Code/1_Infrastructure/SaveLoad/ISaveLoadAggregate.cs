@@ -11,6 +11,7 @@ namespace Code.Infrastructure.SaveLoad
         public void Unregister(ISaveLoad participant);
         public void Cleanup();
         public void ReadProgress();
+        public void ResetProgress();
         public void ApplyProgress();
         public void SetNeedLoadGame(bool isNeed);
     }

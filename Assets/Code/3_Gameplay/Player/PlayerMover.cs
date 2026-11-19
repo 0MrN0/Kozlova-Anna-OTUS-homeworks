@@ -9,14 +9,18 @@ using Zenject;
 
 namespace Code.Gameplay.Player
 {
-    public sealed class PlayerMover : IInitializable, IDisposable, ITickable, IPlayerMover, ISaveLoad
+    public sealed class PlayerMover : IInitializable, IDisposable, ITickable, IPlayerMover, ISaveLoad, ISpeedMultiplier
     {
         private readonly IPlayerMoverView _moverView;
         private readonly IInputService _inputService;
-        private readonly PlayerConfig _config;
         private readonly ISaveLoadAggregate _saveLoadAggregate;
 
+        private readonly float _baseSpeed;
+        private float _speed;
+
         private Vector3 _direction;
+        private Vector2 _inputDirection;
+        private bool _isMoving;
 
         public event Action<Vector2, float> DirectionChanged;
 
@@ -24,7 +28,8 @@ namespace Code.Gameplay.Player
         {
             _moverView = moverView;
             _inputService = inputService;
-            _config = config;
+            _baseSpeed = config.MoveSpeed;
+            _speed = config.MoveSpeed;
             _saveLoadAggregate = saveLoadAggregate;
 
             _saveLoadAggregate.Register(this);
@@ -38,14 +43,23 @@ namespace Code.Gameplay.Player
 
         private void MoveKeyReleased()
         {
+            _isMoving = false;
+            _inputDirection = Vector2.zero;
             _direction = Vector3.zero;
             DirectionChanged?.Invoke(_direction, 0f);
         }
 
         private void MoveKeyPressed(Vector2 direction)
         {
-            _direction = direction * _config.MoveSpeed;
-            DirectionChanged?.Invoke(direction, _direction.magnitude);
+            _isMoving = true;
+            _inputDirection = direction;
+            ApplySpeed();
+        }
+
+        private void ApplySpeed()
+        {
+            _direction = (Vector3)_inputDirection * _speed;
+            DirectionChanged?.Invoke(_inputDirection, _direction.magnitude);
         }
 
         public void Dispose()
@@ -67,6 +81,14 @@ namespace Code.Gameplay.Player
         public void Load(PlayerProgress progress)
         {
             _moverView.SetPosition(progress.PlayerPosition);
+        }
+
+        public void SetSpeedMultiplier(float mult)
+        {
+            _speed = _baseSpeed * mult;
+
+            if (_isMoving)
+                ApplySpeed();
         }
     }
 }

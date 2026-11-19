@@ -60,6 +60,8 @@ namespace Code.Infrastructure.SaveLoad
 
         public void SetNeedLoadGame(bool isNeed) => IsNeedLoadGame = isNeed;
 
+        public void ResetProgress() => _progress.CreateNewProgress();
+
         public void Cleanup() => _sceneParticipants.Clear();
 
         private void LoadDistribute()

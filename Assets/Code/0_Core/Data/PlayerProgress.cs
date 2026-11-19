@@ -9,7 +9,15 @@ namespace Code.Core.Data
     {
         public Vector2 PlayerPosition;
         public long Score;
+        public List<UpgradeProgress> Upgrades = new();
         public List<FlowerProgress> Flowers = new();
+    }
+
+    [Serializable]
+    public sealed class UpgradeProgress
+    {
+        public UpgradeId Id;
+        public int Level;
     }
 
     [Serializable]
