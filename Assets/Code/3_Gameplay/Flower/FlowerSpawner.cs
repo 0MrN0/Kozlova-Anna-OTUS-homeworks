@@ -13,7 +13,7 @@ namespace Code.Gameplay.Flower
         private readonly IFactory<Vector3, FlowerConfig, Flower> _flowerFactory;
         private readonly GameField _gameField;
         private readonly FlowerConfig[] _configs;
-        private readonly int _flowersCount;
+        private readonly BattleBalanceConfig _balanceConfig;
         private readonly IProgressService _progressService;
         private readonly ISaveLoadAggregate _saveLoadAggregate;
 
@@ -22,14 +22,14 @@ namespace Code.Gameplay.Flower
         public FlowerSpawner(IFactory<Vector3, FlowerConfig, Flower> flowerFactory,
                               GameField gameField,
                               FlowerConfig[] configs,
-                              int flowersCount,
+                              BattleBalanceConfig balanceConfig,
                               IProgressService progressService,
                               ISaveLoadAggregate saveLoadAggregate)
         {
             _flowerFactory = flowerFactory;
             _gameField = gameField;
             _configs = configs;
-            _flowersCount = flowersCount;
+            _balanceConfig = balanceConfig;
             _progressService = progressService;
             _saveLoadAggregate = saveLoadAggregate;
         }
@@ -73,7 +73,7 @@ namespace Code.Gameplay.Flower
 
         private void GenerateRandomFlowerData()
         {
-            for (int i = 0; i < _flowersCount; i++)
+            for (int i = 0; i < _balanceConfig.FlowersPerSpawn; i++)
             {
                 FlowerConfig config = _configs[Random.Range(0, _configs.Length)];
                 _progressService.Progress.Flowers.Add(new FlowerProgress

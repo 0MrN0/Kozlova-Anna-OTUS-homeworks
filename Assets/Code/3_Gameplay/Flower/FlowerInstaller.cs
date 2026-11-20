@@ -2,15 +2,13 @@ using Zenject;
 
 namespace Code.Gameplay.Flower
 {
-    public sealed class FlowerInstaller : Installer<FlowerConfig[], int, FlowerInstaller>
+    public sealed class FlowerInstaller : Installer<FlowerConfig[], FlowerInstaller>
     {
         private readonly FlowerConfig[] _configs;
-        private readonly int _flowersCount;
 
-        public FlowerInstaller(FlowerConfig[] configs, int flowersCount)
+        public FlowerInstaller(FlowerConfig[] configs)
         {
             _configs = configs;
-            _flowersCount = flowersCount;
         }
 
         public override void InstallBindings()
@@ -18,7 +16,7 @@ namespace Code.Gameplay.Flower
             Container.BindInterfacesAndSelfTo<FlowerFactory>().AsSingle();
             Container.BindInterfacesAndSelfTo<FlowerSpawner>()
                       .AsSingle()
-                      .WithArguments(_configs, _flowersCount)
+                      .WithArguments(_configs)
                       .NonLazy();
         }
     }

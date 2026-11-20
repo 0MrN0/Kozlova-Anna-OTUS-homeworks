@@ -6,18 +6,18 @@ namespace Code.Gameplay.UpgradeSystem
 {
     public sealed class UpgradeWindowTrigger : IDisposable
     {
-        private const long Threshold = 25;
-
         private readonly IEventBus _eventBus;
         private readonly UpgradeWindowPresenter _presenter;
+        private readonly BattleBalanceConfig _balanceConfig;
 
         private long _lastThreshold;
         private int _pending;
 
-        public UpgradeWindowTrigger(IEventBus eventBus, UpgradeWindowPresenter presenter)
+        public UpgradeWindowTrigger(IEventBus eventBus, UpgradeWindowPresenter presenter, BattleBalanceConfig balanceConfig)
         {
             _eventBus = eventBus;
             _presenter = presenter;
+            _balanceConfig = balanceConfig;
             _eventBus.Subscribe<ScoreChangedEvent>(OnScoreChanged);
             _eventBus.Subscribe<ScoreRestoredEvent>(OnScoreRestored);
             _presenter.Closed += OnWindowClosed;
@@ -25,11 +25,12 @@ namespace Code.Gameplay.UpgradeSystem
 
         private void OnScoreChanged(ScoreChangedEvent evt)
         {
-            long passed = evt.Score / Threshold * Threshold;
+            long threshold = _balanceConfig.UpgradeScoreThreshold;
+            long passed = evt.Score / threshold * threshold;
 
             if (passed > _lastThreshold)
             {
-                _pending += (int)((passed - _lastThreshold) / Threshold);
+                _pending += (int)((passed - _lastThreshold) / threshold);
                 _lastThreshold = passed;
                 TryOpenNext();
             }
@@ -37,7 +38,7 @@ namespace Code.Gameplay.UpgradeSystem
 
         private void OnScoreRestored(ScoreRestoredEvent evt)
         {
-            _lastThreshold = evt.Score / Threshold * Threshold;
+            _lastThreshold = evt.Score / _balanceConfig.UpgradeScoreThreshold * _balanceConfig.UpgradeScoreThreshold;
         }
 
         private void OnWindowClosed()
