@@ -26,13 +26,15 @@ namespace Code.Gameplay.Flower
             var flower = _instantiator.Instantiate<Flower>(new object[] { view, config });
             _saveLoadAggregate.Register(flower);
 
-            void OnPickupped(ISaveLoad pickedFlower)
+            void OnFinished(ISaveLoad finishedFlower)
             {
-                _saveLoadAggregate.Unregister(pickedFlower);
-                flower.Pickupped -= OnPickupped;
+                _saveLoadAggregate.Unregister(finishedFlower);
+                flower.Pickupped -= OnFinished;
+                flower.Despawned -= OnFinished;
             }
 
-            flower.Pickupped += OnPickupped;
+            flower.Pickupped += OnFinished;
+            flower.Despawned += OnFinished;
 
             return flower;
         }

@@ -9,6 +9,7 @@ namespace Code.Gameplay.Flower
     public sealed class Flower : ISaveLoad
     {
         public event Action<ISaveLoad> Pickupped;
+        public event Action<ISaveLoad> Despawned;
 
         private readonly ScoreStorage _scoreStorage;
         private readonly IFlowerView _view;
@@ -33,11 +34,23 @@ namespace Code.Gameplay.Flower
             progress.Flowers.Add(new FlowerProgress { ConfigId = _config.ConfigId, Position = _view.Position });
         }
 
+        public void Despawn()
+        {
+            DisposeView();
+            Despawned?.Invoke(this);
+        }
+
         private void OnPickup()
         {
-            _view.Dispose();
+            DisposeView();
             _scoreStorage.AddScore(_config.ScoreValue);
             Pickupped?.Invoke(this);
+        }
+
+        private void DisposeView()
+        {
+            _view.Pickupped -= OnPickup;
+            _view.Dispose();
         }
     }
 }

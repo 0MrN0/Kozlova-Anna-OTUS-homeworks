@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Code.Core.Contracts;
 using Code.Core.Data;
 using Code.Gameplay.LevelField;
 using Code.Infrastructure.SaveLoad;
@@ -14,6 +16,8 @@ namespace Code.Gameplay.Flower
         private readonly int _flowersCount;
         private readonly IProgressService _progressService;
         private readonly ISaveLoadAggregate _saveLoadAggregate;
+
+        private readonly List<Flower> _activeFlowers = new();
 
         public FlowerSpawner(IFactory<Vector3, FlowerConfig, Flower> flowerFactory,
                               GameField gameField,
@@ -35,8 +39,36 @@ namespace Code.Gameplay.Flower
             if (!_saveLoadAggregate.IsNeedLoadGame)
                 GenerateRandomFlowerData();
 
-            foreach (var data in _progressService.Progress.Flowers)
-                _flowerFactory.Create(data.Position, FindConfig(data.ConfigId));
+            SpawnFromProgress();
+        }
+
+        public void Respawn()
+        {
+            foreach (Flower flower in _activeFlowers.ToArray())
+                flower.Despawn();
+
+            _progressService.Progress.Flowers.Clear();
+            GenerateRandomFlowerData();
+            SpawnFromProgress();
+        }
+
+        private void SpawnFromProgress()
+        {
+            foreach (FlowerProgress data in _progressService.Progress.Flowers)
+            {
+                Flower flower = _flowerFactory.Create(data.Position, FindConfig(data.ConfigId));
+                _activeFlowers.Add(flower);
+                flower.Pickupped += OnFlowerFinished;
+                flower.Despawned += OnFlowerFinished;
+            }
+        }
+
+        private void OnFlowerFinished(ISaveLoad saveLoad)
+        {
+            var flower = (Flower)saveLoad;
+            flower.Pickupped -= OnFlowerFinished;
+            flower.Despawned -= OnFlowerFinished;
+            _activeFlowers.Remove(flower);
         }
 
         private void GenerateRandomFlowerData()
