@@ -14,5 +14,6 @@ namespace Code.Infrastructure.Inputs
 
         public void DisablePlayerInputMap();
         public void EnablePlayerInputMap();
+        public bool IsPlayerInputMapEnabled();
     }
 }

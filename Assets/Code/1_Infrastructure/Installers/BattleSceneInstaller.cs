@@ -15,7 +15,6 @@ namespace Code.Infrastructure.Installers
     public sealed class BattleSceneInstaller : MonoInstaller
     {
         [Header("BattleScene")]
-        [SerializeField] private DebugContainer _debugObjectsContainer;
         [SerializeField] private BattleBalanceConfig _balanceConfig;
 
         [Space]
@@ -31,7 +30,6 @@ namespace Code.Infrastructure.Installers
 
         public override void InstallBindings()
         {
-            Container.Bind<DebugContainer>().FromInstance(_debugObjectsContainer).AsSingle();
             Container.Bind<BattleBalanceConfig>().FromInstance(_balanceConfig).AsSingle();
 
             GameFieldInstaller.Install(Container);

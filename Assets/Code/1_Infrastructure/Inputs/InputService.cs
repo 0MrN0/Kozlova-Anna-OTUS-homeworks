@@ -32,6 +32,11 @@ namespace Code.Infrastructure.Inputs
             _actions.Player.Disable();
         }
 
+        public bool IsPlayerInputMapEnabled()
+        {
+            return _actions.Player.enabled;
+        }
+
         public void Dispose()
         {
             _actions.Dispose();
