@@ -1,4 +1,5 @@
 using Code.Gameplay.Flower;
+using Code.Gameplay.InventorySystem;
 using Code.Infrastructure.DebugServices;
 using Code.Infrastructure.Inputs;
 using UnityEngine;
@@ -22,6 +23,12 @@ namespace Code.Infrastructure.Installers
             Container.Bind<DisablePlayerInputDebugAction>()
                      .FromNewComponentOnNewGameObject()
                      .WithGameObjectName($"{nameof(DisablePlayerInputDebugAction)}")
+                     .UnderTransform(_debugObjectsContainer.transform)
+                     .AsSingle()
+                     .NonLazy();
+            Container.Bind<InventoryWindowOpenCloseDebugAction>()
+                     .FromNewComponentOnNewGameObject()
+                     .WithGameObjectName($"{nameof(InventoryWindowOpenCloseDebugAction)}")
                      .UnderTransform(_debugObjectsContainer.transform)
                      .AsSingle()
                      .NonLazy();

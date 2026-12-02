@@ -17,14 +17,16 @@ namespace Code.GameModes
         private readonly IModeDiService _modeDi;
         private readonly ILoadingCurtain _curtain;
         private readonly ISaveLoadAggregate _saveLoadAggregate;
+        private readonly PlayerInputGate _playerInputGate;
 
-        public BattleMode(ISceneLoader sceneLoader, IModeDiService localDI, ILoadingCurtain curtain, IInputService input, ISaveLoadAggregate saveLoadAggregate)
+        public BattleMode(ISceneLoader sceneLoader, IModeDiService localDI, ILoadingCurtain curtain, IInputService input, ISaveLoadAggregate saveLoadAggregate, PlayerInputGate inputGate)
         {
             _sceneLoader = sceneLoader;
             _input = input;
             _modeDi = localDI;
             _curtain = curtain;
             _saveLoadAggregate = saveLoadAggregate;
+            _playerInputGate = inputGate;
         }
 
         public void Enter()
@@ -43,6 +45,7 @@ namespace Code.GameModes
             _modeDi.WarmUp();
             _curtain.Hide().Forget();
             _input.EnablePlayerInputMap();
+            _playerInputGate.ResetWindowCounter();
         }
 
         public void Exit()

@@ -1,5 +1,6 @@
 using Code.Gameplay;
 using Code.Gameplay.Flower;
+using Code.Gameplay.InventorySystem;
 using Code.Gameplay.LevelField;
 using Code.Gameplay.Player;
 using Code.Gameplay.Player.View;
@@ -37,6 +38,7 @@ namespace Code.Infrastructure.Installers
             ScoreSystemInstaller.Install(Container);
             FlowerInstaller.Install(Container, _flowerConfigs);
             UpgradeSystemInstaller.Install(Container, _upgradeCardConfigs);
+            InventorySystemInstaller.Install(Container);
             Container.BindInterfacesAndSelfTo<ProgressApplier>().AsSingle().NonLazy();
         }
     }
