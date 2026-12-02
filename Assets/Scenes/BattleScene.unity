@@ -2326,12 +2326,7 @@ MonoBehaviour:
   _balanceConfig: {fileID: 11400000, guid: f4b18b032032475cb2902e83caab4cb0, type: 2}
   _playerConfig: {fileID: 11400000, guid: 1f7d68309b846a44b8aa7797a0bfee1c, type: 2}
   _playerFacade: {fileID: 7209136896793174876, guid: 6594456cadc9ea145a313e3106e965e7, type: 3}
-  _flowerConfigs:
-  - {fileID: 11400000, guid: 21e1470bb63363841bf47f81ab759548, type: 2}
-  - {fileID: 11400000, guid: 79a4b1ed56704f643ba1631f8a09b333, type: 2}
   _upgradeCardConfigs:
-  - {fileID: 11400000, guid: 119e998f1620b5a4caa7f7dfc85a47ad, type: 2}
-  - {fileID: 11400000, guid: 80582b3fd8a93b24aa2eedf7ab11c115, type: 2}
   - {fileID: 11400000, guid: f83681bd2030eed4eb763ff23162cfb7, type: 2}
   - {fileID: 11400000, guid: d4d77ad5762d7b1489f08fb7009b57e4, type: 2}
 --- !u!1660057539 &9223372036854775807
