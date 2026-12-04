@@ -19,5 +19,7 @@ namespace Code.Gameplay.InventorySystem.Model
 
         [field: SerializeField]
         public SpriteCell[] Cells { get; private set; } = { new SpriteCell { Delta = Vector2Int.zero } };
+
+        [field: SerializeField] public Sprite WorldSprite { get; private set; }
     }
 }

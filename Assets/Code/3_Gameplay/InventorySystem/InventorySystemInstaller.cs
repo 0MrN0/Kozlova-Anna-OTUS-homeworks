@@ -1,21 +1,29 @@
+using System.Collections.Generic;
 using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.InventorySystem.View;
 using Zenject;
 
 namespace Code.Gameplay.InventorySystem
 {
-    public sealed class InventorySystemInstaller : Installer<InventoryConfig, InventorySystemInstaller>
+    public sealed class InventorySystemInstaller : Installer<InventoryConfig, ItemConfig[], InventorySystemInstaller>
     {
         private readonly InventoryConfig _config;
+        private readonly ItemConfig[] _items;
 
-        public InventorySystemInstaller(InventoryConfig config)
+        public InventorySystemInstaller(InventoryConfig config, ItemConfig[] items)
         {
             _config = config;
+            _items = items;
         }
 
         public override void InstallBindings()
         {
             Container.Bind<InventoryConfig>().FromInstance(_config).AsSingle();
+            Container.Bind<IReadOnlyList<ItemConfig>>()
+                     .To<ItemConfig[]>()
+                     .FromInstance(_items)
+                     .AsSingle();
+            Container.BindInterfacesAndSelfTo<InventoryService>().AsSingle().NonLazy();
 
             Container.Bind<IInventoryWindowView>()
                      .To<InventoryWindowView>()

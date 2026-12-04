@@ -6,6 +6,7 @@ using Code.Gameplay.Player;
 using Code.Gameplay.Player.View;
 using Code.Gameplay.ScoreSystem;
 using Code.Gameplay.UpgradeSystem;
+using Code.Gameplay.WorldItems;
 using Code.Infrastructure.SaveLoad;
 using UnityEngine;
 using Zenject;
@@ -27,6 +28,10 @@ namespace Code.Infrastructure.Installers
 
         [Header("Inventory")]
         [SerializeField] private InventoryConfig _inventoryConfig;
+        [SerializeField] private ItemConfig[] _itemConfigs;
+
+        [Header("World Items")]
+        [SerializeField] private WorldItemView _worldItemPrefab;
 
         public override void InstallBindings()
         {
@@ -36,7 +41,8 @@ namespace Code.Infrastructure.Installers
             PlayerInstaller.Install(Container, _playerConfig, _playerFacade);
             ScoreSystemInstaller.Install(Container);
             UpgradeSystemInstaller.Install(Container, _upgradeCardConfigs);
-            InventorySystemInstaller.Install(Container, _inventoryConfig);
+            InventorySystemInstaller.Install(Container, _inventoryConfig, _itemConfigs);
+            WorldItemsInstaller.Install(Container, _worldItemPrefab);
             Container.BindInterfacesAndSelfTo<ProgressApplier>().AsSingle().NonLazy();
         }
     }

@@ -18,3 +18,4 @@ MonoBehaviour:
   <Cells>k__BackingField:
   - Delta: {x: 0, y: 0}
     Sprite: {fileID: 21300000, guid: 937aaf3a66467f849a37d344f43c3d42, type: 3}
+  <WorldSprite>k__BackingField: {fileID: 21300000, guid: a4e8b069e493d074d9e5513724a79c94, type: 3}

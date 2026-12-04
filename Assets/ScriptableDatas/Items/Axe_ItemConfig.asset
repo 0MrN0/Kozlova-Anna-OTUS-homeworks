@@ -24,3 +24,4 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 67b29d98227ce8949b1cdda1379677be, type: 3}
   - Delta: {x: 1, y: -2}
     Sprite: {fileID: 21300000, guid: f8df1488d96020d4b99790000da77929, type: 3}
+  <WorldSprite>k__BackingField: {fileID: 21300000, guid: e5ce1f61a898c6e40adf70736add05f3, type: 3}

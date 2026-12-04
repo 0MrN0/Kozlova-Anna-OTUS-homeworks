@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e498c6ba4260d1041bf9cdc9827feb00, type: 3}
   m_Name: Grass_ItemConfig
   m_EditorClassIdentifier: Assembly-CSharp::Code.Gameplay.InventorySystem.Model.ItemConfig
-  <Id>k__BackingField: 1
-  <Title>k__BackingField: Cornflower
+  <Id>k__BackingField: 4
+  <Title>k__BackingField: Grass
   <MaxStack>k__BackingField: 3
   <Cells>k__BackingField:
   - Delta: {x: 0, y: 0}
     Sprite: {fileID: 21300000, guid: 39d8e0ca6e977624591a6b04908ddb92, type: 3}
   - Delta: {x: 1, y: 0}
     Sprite: {fileID: 21300000, guid: 48ba616317310cd488b12bde853da398, type: 3}
+  <WorldSprite>k__BackingField: {fileID: 21300000, guid: 377cd18df3d18e84689cdfd9efcb6806, type: 3}

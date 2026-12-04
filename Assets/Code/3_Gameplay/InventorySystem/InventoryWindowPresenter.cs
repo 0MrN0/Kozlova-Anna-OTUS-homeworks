@@ -24,20 +24,15 @@ namespace Code.Gameplay.InventorySystem
         public InventoryWindowPresenter(
             IInventoryWindowView view,
             IEventBus eventBus,
-            InventoryConfig config)
+            InventoryConfig config,
+            InventoryService inventory)
         {
             _view = view;
             _eventBus = eventBus;
             _config = config;
 
-            _grid = new InventoryGrid(config.GridWidth, config.GridHeight);
-            if (config.TestItem != null)
-            {
-                for (int i = 0; i < config.TestItemCount; i++)
-                {
-                    _grid.TryAddItem(config.TestItem, out _);
-                }
-            }
+            _grid = inventory.Grid;
+            inventory.Changed += OnInventoryChanged;
 
             _drag = new InventoryDragController(view, eventBus, _grid);
             _drag.RefreshRequested += RefreshStacks;
@@ -71,6 +66,14 @@ namespace Code.Gameplay.InventorySystem
             if (IsOpen)
             {
                 _view.Show(_grid.Width, _grid.Height, _config.CellSize, BuildViewData());
+            }
+        }
+
+        private void OnInventoryChanged()
+        {
+            if (IsOpen)
+            {
+                RefreshStacks();
             }
         }
 
