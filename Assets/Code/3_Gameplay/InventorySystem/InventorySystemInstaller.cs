@@ -22,6 +22,7 @@ namespace Code.Gameplay.InventorySystem
                      .FromComponentInHierarchy(includeInactive: true)
                      .AsSingle();
             Container.BindInterfacesAndSelfTo<InventoryWindowPresenter>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<InventoryInputController>().AsSingle().NonLazy();
         }
     }
 }

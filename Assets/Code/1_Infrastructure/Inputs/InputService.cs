@@ -12,6 +12,8 @@ namespace Code.Infrastructure.Inputs
 
         public event Action<Vector2> MoveKeyPressed;
         public event Action MoveKeyReleased;
+        public event Action InventoryKeyPressed;
+        public event Action InteractKeyPressed;
 
         private readonly InputActions _actions;
 
@@ -39,13 +41,36 @@ namespace Code.Infrastructure.Inputs
 
         public void Dispose()
         {
+            Unsubscribe();
             _actions.Dispose();
+        }
+
+        private void Unsubscribe()
+        {
+            _actions.Player.Move.performed -= MovePerformed;
+            _actions.Player.Move.canceled -= MoveCanceled;
+            _actions.Player.Interact.performed -= InteractPerformed;
+
+            _actions.UI.Inventory.performed -= InventoryPerformed;
         }
 
         private void Subscribe()
         {
             _actions.Player.Move.performed += MovePerformed;
             _actions.Player.Move.canceled += MoveCanceled;
+            _actions.Player.Interact.performed += InteractPerformed;
+            
+            _actions.UI.Inventory.performed += InventoryPerformed;
+        }
+
+        private void InventoryPerformed(InputAction.CallbackContext context)
+        {
+            InventoryKeyPressed?.Invoke();
+        }
+
+        private void InteractPerformed(InputAction.CallbackContext context)
+        {
+            InteractKeyPressed?.Invoke();
         }
 
         private void MoveCanceled(InputAction.CallbackContext context)
