@@ -19,6 +19,12 @@ namespace Code.Infrastructure.Installers
                      .UnderTransform(_debugObjectsContainer.transform)
                      .AsSingle()
                      .NonLazy();
+            Container.Bind<InventoryResizeDebugAction>()
+                     .FromNewComponentOnNewGameObject()
+                     .WithGameObjectName($"{nameof(InventoryResizeDebugAction)}")
+                     .UnderTransform(_debugObjectsContainer.transform)
+                     .AsSingle()
+                     .NonLazy();
             Container.Bind<AddScoreDebugAction>()
                      .FromNewComponentOnNewGameObject()
                      .WithGameObjectName($"{nameof(AddScoreDebugAction)}")

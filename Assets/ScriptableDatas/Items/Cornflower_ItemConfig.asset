@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e498c6ba4260d1041bf9cdc9827feb00, type: 3}
+  m_Name: Cornflower_ItemConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Gameplay.InventorySystem.Model.ItemConfig
+  <Id>k__BackingField: 1
+  <Title>k__BackingField: Cornflower
+  <MaxStack>k__BackingField: 5
+  <Cells>k__BackingField:
+  - Delta: {x: 0, y: 0}
+    Sprite: {fileID: 21300000, guid: c495bff6b77fae140a6379c7db0049dc, type: 3}
+  - Delta: {x: 0, y: -1}
+    Sprite: {fileID: 21300000, guid: ce4a6f6a5fcc1c048b6d05324e6cd6f6, type: 3}
+  - Delta: {x: 1, y: -1}
+    Sprite: {fileID: 21300000, guid: 60e62be9b0a33d842b062c0c3967ae12, type: 3}
+  - Delta: {x: 1, y: 0}
+    Sprite: {fileID: 21300000, guid: a18a5a5965d58eb4e9f17a3331167299, type: 3}

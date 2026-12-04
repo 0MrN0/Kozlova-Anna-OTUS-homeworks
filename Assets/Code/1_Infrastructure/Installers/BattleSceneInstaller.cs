@@ -1,5 +1,6 @@
 using Code.Gameplay;
 using Code.Gameplay.InventorySystem;
+using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.LevelField;
 using Code.Gameplay.Player;
 using Code.Gameplay.Player.View;
@@ -24,6 +25,9 @@ namespace Code.Infrastructure.Installers
         [Header("Upgrades")]
         [SerializeField] private UpgradeCardConfig[] _upgradeCardConfigs;
 
+        [Header("Inventory")]
+        [SerializeField] private InventoryConfig _inventoryConfig;
+
         public override void InstallBindings()
         {
             Container.Bind<BattleBalanceConfig>().FromInstance(_balanceConfig).AsSingle();
@@ -32,7 +36,7 @@ namespace Code.Infrastructure.Installers
             PlayerInstaller.Install(Container, _playerConfig, _playerFacade);
             ScoreSystemInstaller.Install(Container);
             UpgradeSystemInstaller.Install(Container, _upgradeCardConfigs);
-            InventorySystemInstaller.Install(Container);
+            InventorySystemInstaller.Install(Container, _inventoryConfig);
             Container.BindInterfacesAndSelfTo<ProgressApplier>().AsSingle().NonLazy();
         }
     }

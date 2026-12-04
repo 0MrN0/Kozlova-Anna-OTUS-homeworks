@@ -8,6 +8,7 @@ using Code.Infrastructure.SaveLoad;
 using Code.Infrastructure.EventBus;
 using Code.Gameplay.ScoreSystem.Events;
 using Code.Gameplay.UpgradeSystem.Events;
+using Code.Gameplay.InventorySystem.Events;
 using Code.Core.UI.Events;
 
 namespace Code.Infrastructure.Installers
@@ -23,6 +24,7 @@ namespace Code.Infrastructure.Installers
             UiEventsInstaller.Install(Container);
             ScoreEventsInstaller.Install(Container);
             UpgradeEventsInstaller.Install(Container);
+            InventoryEventsInstaller.Install(Container);
             SceneLoadingInstaller.Install(Container, _curtainPrefab);
             InputInstaller.Install(Container);
             GameModeInstaller.Install(Container);
