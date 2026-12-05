@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Code.Gameplay.InventorySystem.Model
@@ -21,5 +22,16 @@ namespace Code.Gameplay.InventorySystem.Model
         public SpriteCell[] Cells { get; private set; } = { new SpriteCell { Delta = Vector2Int.zero } };
 
         [field: SerializeField] public Sprite WorldSprite { get; private set; }
+
+        public List<Vector2Int> GetShapeDeltas()
+        {
+            var shape = new List<Vector2Int>(Cells.Length);
+            foreach (SpriteCell cell in Cells)
+            {
+                shape.Add(cell.Delta);
+            }
+
+            return shape;
+        }
     }
 }

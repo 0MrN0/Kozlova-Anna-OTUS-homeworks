@@ -32,6 +32,7 @@ namespace Code.Infrastructure.Installers
 
         [Header("World Items")]
         [SerializeField] private WorldItemView _worldItemPrefab;
+        [SerializeField] private WorldItemsLayoutConfig _worldItemsLayout;
 
         public override void InstallBindings()
         {
@@ -42,7 +43,7 @@ namespace Code.Infrastructure.Installers
             ScoreSystemInstaller.Install(Container);
             UpgradeSystemInstaller.Install(Container, _upgradeCardConfigs);
             InventorySystemInstaller.Install(Container, _inventoryConfig, _itemConfigs);
-            WorldItemsInstaller.Install(Container, _worldItemPrefab);
+            WorldItemsInstaller.Install(Container, _worldItemPrefab, _worldItemsLayout);
             Container.BindInterfacesAndSelfTo<ProgressApplier>().AsSingle().NonLazy();
         }
     }

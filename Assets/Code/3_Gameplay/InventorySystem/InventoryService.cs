@@ -1,21 +1,30 @@
 using System;
 using System.Collections.Generic;
+using Code.Core.Contracts;
+using Code.Core.Data;
 using Code.Gameplay.InventorySystem.Model;
+using Code.Infrastructure.SaveLoad;
 using UnityEngine;
 
 namespace Code.Gameplay.InventorySystem
 {
-    public sealed class InventoryService
+    public sealed class InventoryService : ISaveLoad, IDisposable
     {
         public event Action Changed;
 
         public InventoryGrid Grid { get; }
 
         private readonly Dictionary<ItemId, ItemConfig> _configs = new();
+        private readonly ISaveLoadAggregate _saveLoadAggregate;
 
-        public InventoryService(InventoryConfig config, IReadOnlyList<ItemConfig> items)
+        public InventoryService(
+            InventoryConfig config,
+            IReadOnlyList<ItemConfig> items,
+            ISaveLoadAggregate saveLoadAggregate)
         {
             Grid = new InventoryGrid(config.GridWidth, config.GridHeight);
+            _saveLoadAggregate = saveLoadAggregate;
+
             foreach (ItemConfig item in items)
             {
                 _configs[item.Id] = item;
@@ -28,6 +37,13 @@ namespace Code.Gameplay.InventorySystem
                     Grid.TryAddItem(config.TestItem, out _);
                 }
             }
+
+            _saveLoadAggregate.Register(this);
+        }
+
+        public void Dispose()
+        {
+            _saveLoadAggregate.Unregister(this);
         }
 
         public bool TryAddItem(ItemId id)
@@ -45,6 +61,46 @@ namespace Code.Gameplay.InventorySystem
 
             Changed?.Invoke();
             return true;
+        }
+
+        public void Save(PlayerProgress progress)
+        {
+            progress.InventoryStacks.Clear();
+            foreach (ItemStack stack in Grid.Stacks)
+            {
+                progress.InventoryStacks.Add(new InventoryStackProgress
+                {
+                    Item = stack.Config.Id,
+                    Count = stack.Count,
+                    Anchor = stack.AnchorPosition,
+                    RotationIndex = stack.RotationIndex,
+                });
+            }
+        }
+
+        public void Load(PlayerProgress progress)
+        {
+            Grid.Clear();
+            foreach (InventoryStackProgress record in progress.InventoryStacks)
+            {
+                if (!_configs.TryGetValue(record.Item, out ItemConfig config))
+                {
+                    Debug.LogError($"No {nameof(ItemConfig)} for {record.Item}");
+                    continue;
+                }
+
+                var stack = new ItemStack(config, record.Count);
+                stack.SetShape(
+                    ShapeRotation.RotateNormalized(config.GetShapeDeltas(), record.RotationIndex),
+                    record.RotationIndex);
+
+                if (!Grid.TryPlace(stack, record.Anchor))
+                {
+                    Debug.LogError($"Failed to restore {record.Item} at {record.Anchor}");
+                }
+            }
+
+            Changed?.Invoke();
         }
     }
 }

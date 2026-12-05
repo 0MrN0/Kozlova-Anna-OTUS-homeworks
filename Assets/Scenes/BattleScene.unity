@@ -1735,7 +1735,7 @@ SpriteRenderer:
   m_SortingOrder: -10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 0.33515543, g: 0.58431375, b: 0.3137255, a: 1}
+  m_Color: {r: 0.13714845, g: 0.4339623, b: 0.26800188, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2415,6 +2415,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a6ca105547353f740823a5d60c7aae1a, type: 2}
   - {fileID: 11400000, guid: 9d369e66b3d4e7741a1f3c5a029b0ea3, type: 2}
   _worldItemPrefab: {fileID: 855414176054604662, guid: 64262ca878464414fadc2d7f4771dc03, type: 3}
+  _worldItemsLayout: {fileID: 11400000, guid: 100a8ee8b57809b4fa21ea83b805a9ca, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

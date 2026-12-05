@@ -18,6 +18,17 @@ namespace Code.Gameplay.InventorySystem.Model
             return result;
         }
 
+        public static List<Vector2Int> RotateNormalized(IReadOnlyList<Vector2Int> deltas, int quarterTurns)
+        {
+            List<Vector2Int> result = new(deltas);
+            for (int i = 0; i < quarterTurns; i++)
+            {
+                result = Rotate(result);
+            }
+
+            return Normalize(result, Vector2Int.zero, out _);
+        }
+
         public static List<Vector2Int> Normalize(
             IReadOnlyList<Vector2Int> deltas,
             Vector2Int anchor,

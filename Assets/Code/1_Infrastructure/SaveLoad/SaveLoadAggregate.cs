@@ -23,7 +23,6 @@ namespace Code.Infrastructure.SaveLoad
 
         public void Save()
         {
-            _progress.Progress.Flowers.Clear();
             SaveDistribute();
 
             string json = _progress.ToJson();

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Code.Gameplay.InventorySystem.Model;
 using UnityEngine;
 
 namespace Code.Core.Data
@@ -10,7 +11,8 @@ namespace Code.Core.Data
         public Vector2 PlayerPosition;
         public long Score;
         public List<UpgradeProgress> Upgrades = new();
-        public List<FlowerProgress> Flowers = new();
+        public List<WorldItemProgress> WorldItems = new();
+        public List<InventoryStackProgress> InventoryStacks = new();
     }
 
     [Serializable]
@@ -21,9 +23,18 @@ namespace Code.Core.Data
     }
 
     [Serializable]
-    public sealed class FlowerProgress
+    public sealed class WorldItemProgress
     {
-        public string ConfigId;
+        public ItemId Item;
         public Vector2 Position;
+    }
+
+    [Serializable]
+    public sealed class InventoryStackProgress
+    {
+        public ItemId Item;
+        public int Count;
+        public Vector2Int Anchor;
+        public int RotationIndex;
     }
 }

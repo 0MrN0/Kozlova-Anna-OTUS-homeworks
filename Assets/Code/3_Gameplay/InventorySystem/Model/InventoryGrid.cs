@@ -106,6 +106,12 @@ namespace Code.Gameplay.InventorySystem.Model
             _stacks.Remove(stack);
         }
 
+        public void Clear()
+        {
+            _cells = new ItemStack[Width, Height];
+            _stacks.Clear();
+        }
+
         public ItemStack FindMergeTarget(
             IReadOnlyList<Vector2Int> shape,
             Vector2Int anchor,
@@ -142,7 +148,7 @@ namespace Code.Gameplay.InventorySystem.Model
             out List<Vector2Int> shape,
             out int rotationIndex)
         {
-            var shapes = new List<List<Vector2Int>> { ExtractShape(config) };
+            var shapes = new List<List<Vector2Int>> { config.GetShapeDeltas() };
             for (int i = 0; i < 3; i++)
             {
                 List<Vector2Int> rotated = ShapeRotation.Rotate(shapes[shapes.Count - 1]);
@@ -196,17 +202,6 @@ namespace Code.Gameplay.InventorySystem.Model
             TryPlace(stack, anchor);
             result = stack;
             return true;
-        }
-
-        private static List<Vector2Int> ExtractShape(ItemConfig config)
-        {
-            var shape = new List<Vector2Int>(config.Cells.Length);
-            foreach (ItemConfig.SpriteCell cell in config.Cells)
-            {
-                shape.Add(cell.Delta);
-            }
-
-            return shape;
         }
 
         private bool IsInside(Vector2Int cell)
