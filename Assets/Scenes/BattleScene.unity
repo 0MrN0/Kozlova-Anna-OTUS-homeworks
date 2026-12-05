@@ -2405,6 +2405,8 @@ MonoBehaviour:
   _upgradeCardConfigs:
   - {fileID: 11400000, guid: f83681bd2030eed4eb763ff23162cfb7, type: 2}
   - {fileID: 11400000, guid: d4d77ad5762d7b1489f08fb7009b57e4, type: 2}
+  - {fileID: 11400000, guid: e892306ff5eadfe439959f9645adfc12, type: 2}
+  - {fileID: 11400000, guid: 751e552658b4cda48a8bf995f39fa7f8, type: 2}
   _inventoryConfig: {fileID: 11400000, guid: d1314457ee34fdd4e9e2ada8b681f3ab, type: 2}
   _itemConfigs:
   - {fileID: 11400000, guid: 195d3a441f9e1b34f9f9a72719c32b65, type: 2}

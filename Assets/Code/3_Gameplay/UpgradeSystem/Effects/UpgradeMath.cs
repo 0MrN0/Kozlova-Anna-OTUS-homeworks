@@ -12,5 +12,13 @@ namespace Code.Gameplay.UpgradeSystem.Effects
                 mult *= Mathf.Pow(contribution.Config.AmountPerLevel, contribution.Level);
             return mult;
         }
+
+        public static float TotalBonus(IReadOnlyList<UpgradeContribution> contributions)
+        {
+            float bonus = 0f;
+            foreach (UpgradeContribution contribution in contributions)
+                bonus += contribution.Config.AmountPerLevel * contribution.Level;
+            return bonus;
+        }
     }
 }

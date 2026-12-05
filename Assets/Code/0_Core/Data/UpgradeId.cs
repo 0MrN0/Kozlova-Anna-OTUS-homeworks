@@ -6,5 +6,7 @@ namespace Code.Core.Data
         SpeedDown,
         ScoreMultUp,
         ScoreMultDown,
+        InventoryRowUp,
+        InventoryColumnUp,
     }
 }

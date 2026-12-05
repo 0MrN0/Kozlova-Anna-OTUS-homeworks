@@ -13,6 +13,8 @@ namespace Code.Core.Data
         public List<UpgradeProgress> Upgrades = new();
         public List<WorldItemProgress> WorldItems = new();
         public List<InventoryStackProgress> InventoryStacks = new();
+        public int InventoryWidth;
+        public int InventoryHeight;
     }
 
     [Serializable]

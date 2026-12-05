@@ -14,6 +14,7 @@ namespace Code.Gameplay.InventorySystem
         private readonly IInventoryWindowView _view;
         private readonly IEventBus _eventBus;
         private readonly InventoryConfig _config;
+        private readonly InventoryService _inventory;
         private readonly InventoryGrid _grid;
         private readonly InventoryDragController _drag;
 
@@ -32,6 +33,7 @@ namespace Code.Gameplay.InventorySystem
             _config = config;
 
             _grid = inventory.Grid;
+            _inventory = inventory;
             inventory.Changed += OnInventoryChanged;
 
             _drag = new InventoryDragController(view, eventBus, _grid);
@@ -62,7 +64,7 @@ namespace Code.Gameplay.InventorySystem
 
         public void ResizeGrid(int width, int height)
         {
-            _grid.Resize(width, height);
+            _inventory.Resize(width, height);
             if (IsOpen)
             {
                 _view.Show(_grid.Width, _grid.Height, _config.CellSize, BuildViewData());

@@ -46,6 +46,17 @@ namespace Code.Gameplay.InventorySystem
             _saveLoadAggregate.Unregister(this);
         }
 
+        public void Resize(int width, int height)
+        {
+            if (width == Grid.Width && height == Grid.Height)
+            {
+                return;
+            }
+
+            Grid.Resize(width, height);
+            Changed?.Invoke();
+        }
+
         public bool TryAddItem(ItemId id)
         {
             if (!_configs.TryGetValue(id, out ItemConfig config))
@@ -65,6 +76,8 @@ namespace Code.Gameplay.InventorySystem
 
         public void Save(PlayerProgress progress)
         {
+            progress.InventoryWidth = Grid.Width;
+            progress.InventoryHeight = Grid.Height;
             progress.InventoryStacks.Clear();
             foreach (ItemStack stack in Grid.Stacks)
             {
@@ -80,6 +93,13 @@ namespace Code.Gameplay.InventorySystem
 
         public void Load(PlayerProgress progress)
         {
+            if (progress.InventoryWidth > Grid.Width || progress.InventoryHeight > Grid.Height)
+            {
+                Grid.Resize(
+                    Math.Max(progress.InventoryWidth, Grid.Width),
+                    Math.Max(progress.InventoryHeight, Grid.Height));
+            }
+
             Grid.Clear();
             foreach (InventoryStackProgress record in progress.InventoryStacks)
             {

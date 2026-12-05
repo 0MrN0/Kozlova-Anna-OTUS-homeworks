@@ -23,6 +23,8 @@ namespace Code.Gameplay.UpgradeSystem
 
             Container.BindInterfacesAndSelfTo<MoveSpeedEffect>().AsSingle();
             Container.BindInterfacesAndSelfTo<ScoreGainEffect>().AsSingle();
+            Container.BindInterfacesAndSelfTo<InventoryRowsEffect>().AsSingle();
+            Container.BindInterfacesAndSelfTo<InventoryColumnsEffect>().AsSingle();
             Container.BindInterfacesAndSelfTo<UpgradeService>().AsSingle().NonLazy();
 
             Container.Bind<IUpgradeWindowView>()

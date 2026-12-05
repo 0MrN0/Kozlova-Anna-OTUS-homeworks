@@ -7,6 +7,8 @@ namespace Code.Gameplay.UpgradeSystem
     {
         MoveSpeed,
         ScoreGain,
+        AddInventoryRow,
+        AddInventoryColumn,
     }
     
     [CreateAssetMenu(menuName = "Configs / Upgrade Card", fileName = "UpgradeCardConfig")]
