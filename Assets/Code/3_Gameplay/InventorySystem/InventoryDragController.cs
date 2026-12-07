@@ -94,19 +94,16 @@ namespace Code.Gameplay.InventorySystem
             if (mergeTarget != null)
             {
                 int remainder = mergeTarget.AddAmount(_ghost.Count);
-                _grid.RemoveStack(_original);
                 if (remainder == 0)
                 {
-                    EndDrag();
-                    return;
+                    _grid.RemoveStack(_original);
+                }
+                else
+                {
+                    _original.SetCount(remainder);
                 }
 
-                _ghost.SetCount(remainder);
-                _original = null;
-                _view.ClearGhost();
-                RefreshRequested?.Invoke();
-                _view.SetGhost(ItemStackViewDataFactory.Create(-1, _ghost), screenPos);
-                OnDragTick(screenPos);
+                EndDrag();
                 return;
             }
 
