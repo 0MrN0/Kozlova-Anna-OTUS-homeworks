@@ -71,6 +71,12 @@ namespace Code.Infrastructure.SaveLoad
 
         private void SaveDistribute()
         {
+            foreach (ISaveLoad participant in _sceneParticipants)
+            {
+                if (participant is ISavePrepare prepare)
+                    prepare.BeforeSave();
+            }
+
             foreach (ISaveLoad saveLoad in _sceneParticipants)
                 saveLoad.Save(_progress.Progress);
         }

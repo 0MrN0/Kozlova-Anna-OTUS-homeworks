@@ -15,6 +15,7 @@ namespace Code.Core.Data
         public List<InventoryStackProgress> InventoryStacks = new();
         public int InventoryWidth;
         public int InventoryHeight;
+        public List<string> DiscoveredRecipes = new();
     }
 
     [Serializable]
