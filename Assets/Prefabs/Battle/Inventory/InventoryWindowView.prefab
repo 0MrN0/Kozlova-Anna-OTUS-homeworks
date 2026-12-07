@@ -300,13 +300,15 @@ GameObject:
   - component: {fileID: 2979714736358468494}
   - component: {fileID: 9007511104254499625}
   - component: {fileID: 7371299740868747667}
+  - component: {fileID: 4769941859100999462}
+  - component: {fileID: 7382609833456106426}
   m_Layer: 5
   m_Name: InventoryWindowView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5231396290049418604
 RectTransform:
   m_ObjectHideFlags: 0
@@ -379,6 +381,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18edba3795729c04286b784d05723d1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Code.Gameplay.InventorySystem.View.InventoryWindowView
+  _gridView: {fileID: 7382609833456106426}
+  _dragView: {fileID: 4769941859100999462}
+--- !u!114 &4769941859100999462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6679897396273495029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76b14fa183c719c46bad8d27a81044b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Gameplay.ItemGrids.View.ItemDragView
+  _stackPrefab: {fileID: 2880729410780354126, guid: 590a1accf0026854383bd8fdd40c4ecc, type: 3}
+--- !u!114 &7382609833456106426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6679897396273495029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f0e022e6639d904898240780e157f4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Code.Gameplay.ItemGrids.View.ItemGridView
   _gridRoot: {fileID: 1804556661119835571}
   _stacksRoot: {fileID: 8230616723922205948}
   _cellPrefab: {fileID: 859316818154063159, guid: 0967d99d38273aa47993090bbcc45b7b, type: 3}

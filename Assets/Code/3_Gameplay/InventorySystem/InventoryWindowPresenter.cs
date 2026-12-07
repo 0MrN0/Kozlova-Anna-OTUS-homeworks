@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Code.Core.UI.Events;
 using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.InventorySystem.View;
+using Code.Gameplay.ItemGrids.Drag;
 using Code.Gameplay.ItemGrids.Model;
 using Code.Gameplay.ItemGrids.View;
 using Code.Infrastructure.EventBus;
@@ -18,7 +19,8 @@ namespace Code.Gameplay.InventorySystem
         private readonly InventoryConfig _config;
         private readonly InventoryService _inventory;
         private readonly ItemGrid _grid;
-        private readonly InventoryDragController _drag;
+        private readonly ItemGridView _gridView;
+        private readonly ItemDragController _drag;
 
         private readonly Dictionary<int, ItemStack> _stacksById = new();
         private readonly Dictionary<ItemStack, int> _idsByStack = new();
@@ -28,30 +30,33 @@ namespace Code.Gameplay.InventorySystem
             IInventoryWindowView view,
             IEventBus eventBus,
             InventoryConfig config,
-            InventoryService inventory)
+            InventoryService inventory,
+            ItemDragController drag)
         {
             _view = view;
             _eventBus = eventBus;
             _config = config;
+            _drag = drag;
 
             _grid = inventory.Grid;
             _inventory = inventory;
             inventory.Changed += OnInventoryChanged;
 
-            _drag = new InventoryDragController(view, eventBus, _grid);
-            _drag.RefreshRequested += RefreshStacks;
+            _gridView = view.GridView;
+            _gridView.StackPressed += OnStackPressed;
 
-            _view.StackPressed += OnStackPressed;
-            _view.DragTick += _drag.OnDragTick;
-            _view.DragReleased += _drag.OnRelease;
-            _view.RotatePressed += _drag.OnRotate;
+            _drag.Register(_grid, _gridView, new InventoryDragPolicy(_grid));
+            _drag.RefreshRequested += RefreshStacks;
+            _drag.DragStarted += OnDragStarted;
         }
 
         public void Show()
         {
             if (IsOpen) return;
             IsOpen = true;
-            _view.Show(_grid.Width, _grid.Height, _config.CellSize, BuildViewData());
+            _gridView.Setup(_grid.Width, _grid.Height, _config.CellSize);
+            RefreshStacks();
+            _view.Show();
             _eventBus.RaiseEvent(new WindowOpenedEvent());
         }
 
@@ -69,7 +74,8 @@ namespace Code.Gameplay.InventorySystem
             _inventory.Resize(width, height);
             if (IsOpen)
             {
-                _view.Show(_grid.Width, _grid.Height, _config.CellSize, BuildViewData());
+                _gridView.Setup(_grid.Width, _grid.Height, _config.CellSize);
+                RefreshStacks();
             }
         }
 
@@ -85,13 +91,19 @@ namespace Code.Gameplay.InventorySystem
         {
             if (!_stacksById.TryGetValue(stackId, out ItemStack stack)) return;
 
-            _view.SetStackGreyed(stackId, true);
             _drag.BeginDrag(stack, screenPos);
+        }
+
+        private void OnDragStarted(ItemStack stack)
+        {
+            _gridView.SetStackGreyed(GetOrAddId(stack), true);
         }
 
         private void RefreshStacks()
         {
-            _view.RefreshStacks(BuildViewData());
+            if (!IsOpen) return;
+
+            _gridView.RefreshStacks(BuildViewData());
         }
 
         private IReadOnlyList<ItemStackViewData> BuildViewData()

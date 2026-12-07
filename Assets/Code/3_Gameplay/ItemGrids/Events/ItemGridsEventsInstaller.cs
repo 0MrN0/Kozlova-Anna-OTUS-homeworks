@@ -1,8 +1,8 @@
 using Zenject;
 
-namespace Code.Gameplay.InventorySystem.Events
+namespace Code.Gameplay.ItemGrids.Events
 {
-    public sealed class InventoryEventsInstaller : Installer<InventoryEventsInstaller>
+    public sealed class ItemGridsEventsInstaller : Installer<ItemGridsEventsInstaller>
     {
         public override void InstallBindings()
         {

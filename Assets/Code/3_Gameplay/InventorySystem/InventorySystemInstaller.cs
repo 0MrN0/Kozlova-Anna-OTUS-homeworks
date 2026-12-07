@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.InventorySystem.View;
+using Code.Gameplay.ItemGrids.Drag;
 using Code.Gameplay.ItemGrids.Model;
+using Code.Gameplay.ItemGrids.View;
 using Zenject;
 
 namespace Code.Gameplay.InventorySystem
@@ -30,6 +32,10 @@ namespace Code.Gameplay.InventorySystem
                      .To<InventoryWindowView>()
                      .FromComponentInHierarchy(includeInactive: true)
                      .AsSingle();
+            Container.Bind<IItemDragView>()
+                     .FromMethod(ctx => ctx.Container.Resolve<IInventoryWindowView>().DragView)
+                     .AsSingle();
+            Container.Bind<ItemDragController>().AsSingle();
             Container.BindInterfacesAndSelfTo<InventoryWindowPresenter>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<InventoryInputController>().AsSingle().NonLazy();
         }

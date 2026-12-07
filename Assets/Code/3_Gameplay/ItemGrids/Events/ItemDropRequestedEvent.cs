@@ -1,6 +1,6 @@
 using Code.Gameplay.ItemGrids.Model;
 
-namespace Code.Gameplay.InventorySystem.Events
+namespace Code.Gameplay.ItemGrids.Events
 {
     public readonly struct ItemDropRequestedEvent
     {

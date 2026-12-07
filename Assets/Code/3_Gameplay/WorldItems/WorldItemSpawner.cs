@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Code.Core.Contracts;
 using Code.Core.Data;
-using Code.Gameplay.InventorySystem.Events;
+using Code.Gameplay.ItemGrids.Events;
 using Code.Gameplay.ItemGrids.Model;
 using Code.Gameplay.Player.View;
 using Code.Infrastructure.EventBus;

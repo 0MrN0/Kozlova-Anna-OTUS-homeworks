@@ -8,6 +8,8 @@ namespace Code.Gameplay.ItemGrids.View
 {
     public sealed class ItemStackView : MonoBehaviour, IPointerDownHandler
     {
+        private const float DoubleClickMaxDelay = 0.3f;
+
         private static readonly Color NormalColor = Color.white;
         private static readonly Color GreyedColor = new(0.6f, 0.6f, 0.6f, 0.6f);
 
@@ -15,10 +17,12 @@ namespace Code.Gameplay.ItemGrids.View
 
         public int StackId { get; private set; }
         public event Action<int, Vector2> Pressed;
+        public event Action<int> DoubleClicked;
 
         private readonly List<Image> _cells = new();
         private bool _interactable = true;
         private Vector2 _cellSize;
+        private float _lastPressTime = -1f;
 
         public void Init(ItemStackViewData data, Vector2 cellSize, bool interactable = true)
         {
@@ -60,6 +64,15 @@ namespace Code.Gameplay.ItemGrids.View
                 return;
             }
 
+            float time = Time.unscaledTime;
+            if (time - _lastPressTime <= DoubleClickMaxDelay)
+            {
+                _lastPressTime = -1f;
+                DoubleClicked?.Invoke(StackId);
+                return;
+            }
+
+            _lastPressTime = time;
             Pressed?.Invoke(StackId, eventData.position);
         }
 

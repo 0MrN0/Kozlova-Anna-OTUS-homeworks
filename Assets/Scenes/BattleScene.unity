@@ -2637,10 +2637,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: InventoryWindowView
       objectReference: {fileID: 0}
-    - target: {fileID: 6679897396273495029, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
