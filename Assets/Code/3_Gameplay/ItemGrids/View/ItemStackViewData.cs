@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Code.Gameplay.InventorySystem.View
+namespace Code.Gameplay.ItemGrids.View
 {
     public struct ItemStackViewData
     {

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Code.Gameplay.InventorySystem.Model
+namespace Code.Gameplay.ItemGrids.Model
 {
-    public sealed class InventoryGrid
+    public sealed class ItemGrid
     {
         public int Width { get; private set; }
         public int Height { get; private set; }
@@ -14,7 +14,7 @@ namespace Code.Gameplay.InventorySystem.Model
         private ItemStack[,] _cells;
         private readonly List<ItemStack> _stacks = new();
 
-        public InventoryGrid(int width, int height)
+        public ItemGrid(int width, int height)
         {
             Width = width;
             Height = height;

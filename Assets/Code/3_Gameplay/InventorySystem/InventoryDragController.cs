@@ -1,7 +1,8 @@
 using System;
 using Code.Gameplay.InventorySystem.Events;
-using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.InventorySystem.View;
+using Code.Gameplay.ItemGrids.Model;
+using Code.Gameplay.ItemGrids.View;
 using Code.Infrastructure.EventBus;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace Code.Gameplay.InventorySystem
 
         private readonly IInventoryWindowView _view;
         private readonly IEventBus _eventBus;
-        private readonly InventoryGrid _grid;
+        private readonly ItemGrid _grid;
 
         private ItemStack _original;
         private ItemStack _ghost;
@@ -23,7 +24,7 @@ namespace Code.Gameplay.InventorySystem
         public InventoryDragController(
             IInventoryWindowView view,
             IEventBus eventBus,
-            InventoryGrid grid)
+            ItemGrid grid)
         {
             _view = view;
             _eventBus = eventBus;

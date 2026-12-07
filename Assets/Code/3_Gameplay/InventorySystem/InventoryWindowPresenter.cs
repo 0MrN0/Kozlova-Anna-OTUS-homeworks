@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using Code.Core.UI.Events;
 using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.InventorySystem.View;
+using Code.Gameplay.ItemGrids.Model;
+using Code.Gameplay.ItemGrids.View;
 using Code.Infrastructure.EventBus;
 using UnityEngine;
 
@@ -15,7 +17,7 @@ namespace Code.Gameplay.InventorySystem
         private readonly IEventBus _eventBus;
         private readonly InventoryConfig _config;
         private readonly InventoryService _inventory;
-        private readonly InventoryGrid _grid;
+        private readonly ItemGrid _grid;
         private readonly InventoryDragController _drag;
 
         private readonly Dictionary<int, ItemStack> _stacksById = new();

@@ -1,3 +1,4 @@
+using Code.Gameplay.ItemGrids.Model;
 using UnityEngine;
 
 namespace Code.Gameplay.InventorySystem.Model

@@ -1,5 +1,5 @@
 using System.Threading;
-using Code.Gameplay.InventorySystem.Model;
+using Code.Gameplay.ItemGrids.Model;
 using Code.Gameplay.Player.View;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;

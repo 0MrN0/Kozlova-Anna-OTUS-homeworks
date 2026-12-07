@@ -4,14 +4,14 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace Code.Gameplay.InventorySystem.View
+namespace Code.Gameplay.ItemGrids.View
 {
-    public sealed class InventoryStackView : MonoBehaviour, IPointerDownHandler
+    public sealed class ItemStackView : MonoBehaviour, IPointerDownHandler
     {
         private static readonly Color NormalColor = Color.white;
         private static readonly Color GreyedColor = new(0.6f, 0.6f, 0.6f, 0.6f);
 
-        [SerializeField] private InventoryStackCountView _countView;
+        [SerializeField] private ItemStackCountView _countView;
 
         public int StackId { get; private set; }
         public event Action<int, Vector2> Pressed;

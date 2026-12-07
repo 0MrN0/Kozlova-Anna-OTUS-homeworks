@@ -1,4 +1,4 @@
-namespace Code.Gameplay.InventorySystem.Model
+namespace Code.Gameplay.ItemGrids.Model
 {
     public enum ItemId
     {

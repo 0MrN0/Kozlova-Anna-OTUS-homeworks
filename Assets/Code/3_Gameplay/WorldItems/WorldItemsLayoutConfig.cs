@@ -1,5 +1,5 @@
 using System;
-using Code.Gameplay.InventorySystem.Model;
+using Code.Gameplay.ItemGrids.Model;
 using UnityEngine;
 
 namespace Code.Gameplay.WorldItems

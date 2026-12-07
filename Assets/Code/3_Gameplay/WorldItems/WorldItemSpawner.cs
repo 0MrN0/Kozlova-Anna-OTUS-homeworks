@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Code.Core.Contracts;
 using Code.Core.Data;
 using Code.Gameplay.InventorySystem.Events;
-using Code.Gameplay.InventorySystem.Model;
+using Code.Gameplay.ItemGrids.Model;
 using Code.Gameplay.Player.View;
 using Code.Infrastructure.EventBus;
 using Code.Infrastructure.SaveLoad;

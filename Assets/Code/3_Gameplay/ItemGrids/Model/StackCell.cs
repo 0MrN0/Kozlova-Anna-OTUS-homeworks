@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Code.Gameplay.InventorySystem.Model
+namespace Code.Gameplay.ItemGrids.Model
 {
     public readonly struct StackCell
     {

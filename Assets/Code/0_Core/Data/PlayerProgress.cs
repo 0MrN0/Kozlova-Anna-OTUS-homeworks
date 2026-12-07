@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Code.Gameplay.InventorySystem.Model;
+using Code.Gameplay.ItemGrids.Model;
 using UnityEngine;
 
 namespace Code.Core.Data

@@ -1,6 +1,7 @@
 using Code.Gameplay;
 using Code.Gameplay.InventorySystem;
 using Code.Gameplay.InventorySystem.Model;
+using Code.Gameplay.ItemGrids.Model;
 using Code.Gameplay.LevelField;
 using Code.Gameplay.Player;
 using Code.Gameplay.Player.View;

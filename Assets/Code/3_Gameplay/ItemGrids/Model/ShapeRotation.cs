@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Code.Gameplay.InventorySystem.Model
+namespace Code.Gameplay.ItemGrids.Model
 {
     public static class ShapeRotation
     {

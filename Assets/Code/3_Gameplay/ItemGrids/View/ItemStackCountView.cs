@@ -2,9 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Code.Gameplay.InventorySystem.View
+namespace Code.Gameplay.ItemGrids.View
 {
-    public sealed class InventoryStackCountView : MonoBehaviour
+    public sealed class ItemStackCountView : MonoBehaviour
     {
         [SerializeField] private TMP_Text _label;
         [SerializeField] private Graphic _background;
@@ -15,7 +15,7 @@ namespace Code.Gameplay.InventorySystem.View
         {
             if (_label == null)
             {
-                Debug.LogError($"{nameof(InventoryStackCountView)} on '{name}': _label is not assigned.", this);
+                Debug.LogError($"{nameof(ItemStackCountView)} on '{name}': _label is not assigned.", this);
                 enabled = false;
                 return;
             }

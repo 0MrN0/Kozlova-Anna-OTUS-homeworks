@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Code.Gameplay.ItemGrids.View;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,8 +14,8 @@ namespace Code.Gameplay.InventorySystem.View
 
         [SerializeField] private RectTransform _gridRoot;
         [SerializeField] private RectTransform _stacksRoot;
-        [SerializeField] private InventoryCellView _cellPrefab;
-        [SerializeField] private InventoryStackView _stackPrefab;
+        [SerializeField] private ItemGridCellView _cellPrefab;
+        [SerializeField] private ItemStackView _stackPrefab;
 
         private void Awake()
         {
@@ -29,8 +30,8 @@ namespace Code.Gameplay.InventorySystem.View
         private Vector2 _cellSize;
         private int _width;
         private int _height;
-        private readonly Dictionary<int, InventoryStackView> _stackViews = new();
-        private InventoryStackView _ghost;
+        private readonly Dictionary<int, ItemStackView> _stackViews = new();
+        private ItemStackView _ghost;
         private bool _dragActive;
 
         public void Show(
@@ -55,7 +56,7 @@ namespace Code.Gameplay.InventorySystem.View
 
         public void RefreshStacks(IReadOnlyList<ItemStackViewData> stacks)
         {
-            foreach (InventoryStackView view in _stackViews.Values)
+            foreach (ItemStackView view in _stackViews.Values)
             {
                 Destroy(view.gameObject);
             }
@@ -72,7 +73,7 @@ namespace Code.Gameplay.InventorySystem.View
 
         public void SetStackGreyed(int stackId, bool greyed)
         {
-            if (_stackViews.TryGetValue(stackId, out InventoryStackView view))
+            if (_stackViews.TryGetValue(stackId, out ItemStackView view))
             {
                 view.SetGreyed(greyed);
             }
@@ -174,7 +175,7 @@ namespace Code.Gameplay.InventorySystem.View
             {
                 for (int x = 0; x < _width; x++)
                 {
-                    InventoryCellView cell = Instantiate(_cellPrefab, _gridRoot);
+                    ItemGridCellView cell = Instantiate(_cellPrefab, _gridRoot);
                     cell.SetPlacement(new Vector2Int(x, y), _cellSize);
                 }
             }

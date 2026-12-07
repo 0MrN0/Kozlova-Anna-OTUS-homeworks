@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Code.Gameplay.ItemGrids.View;
 using UnityEngine;
 
 namespace Code.Gameplay.InventorySystem.View

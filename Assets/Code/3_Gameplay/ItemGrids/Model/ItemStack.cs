@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Code.Gameplay.InventorySystem.Model
+namespace Code.Gameplay.ItemGrids.Model
 {
     public sealed class ItemStack
     {

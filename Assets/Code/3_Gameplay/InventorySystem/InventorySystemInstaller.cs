@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.InventorySystem.View;
+using Code.Gameplay.ItemGrids.Model;
 using Zenject;
 
 namespace Code.Gameplay.InventorySystem

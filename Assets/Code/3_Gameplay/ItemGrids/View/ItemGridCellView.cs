@@ -1,8 +1,8 @@
 using UnityEngine;
 
-namespace Code.Gameplay.InventorySystem.View
+namespace Code.Gameplay.ItemGrids.View
 {
-    public sealed class InventoryCellView : MonoBehaviour
+    public sealed class ItemGridCellView : MonoBehaviour
     {
         public void SetPlacement(Vector2Int cell, Vector2 size)
         {

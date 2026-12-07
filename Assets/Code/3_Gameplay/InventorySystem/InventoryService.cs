@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Code.Core.Contracts;
 using Code.Core.Data;
 using Code.Gameplay.InventorySystem.Model;
+using Code.Gameplay.ItemGrids.Model;
 using Code.Infrastructure.SaveLoad;
 using UnityEngine;
 
@@ -12,7 +13,7 @@ namespace Code.Gameplay.InventorySystem
     {
         public event Action Changed;
 
-        public InventoryGrid Grid { get; }
+        public ItemGrid Grid { get; }
 
         private readonly Dictionary<ItemId, ItemConfig> _configs = new();
         private readonly ISaveLoadAggregate _saveLoadAggregate;
@@ -22,7 +23,7 @@ namespace Code.Gameplay.InventorySystem
             IReadOnlyList<ItemConfig> items,
             ISaveLoadAggregate saveLoadAggregate)
         {
-            Grid = new InventoryGrid(config.GridWidth, config.GridHeight);
+            Grid = new ItemGrid(config.GridWidth, config.GridHeight);
             _saveLoadAggregate = saveLoadAggregate;
 
             foreach (ItemConfig item in items)

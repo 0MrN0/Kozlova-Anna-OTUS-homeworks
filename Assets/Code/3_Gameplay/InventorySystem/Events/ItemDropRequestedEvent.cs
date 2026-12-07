@@ -1,4 +1,4 @@
-using Code.Gameplay.InventorySystem.Model;
+using Code.Gameplay.ItemGrids.Model;
 
 namespace Code.Gameplay.InventorySystem.Events
 {
