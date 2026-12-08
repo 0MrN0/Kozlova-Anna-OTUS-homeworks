@@ -75,6 +75,20 @@ namespace Code.Gameplay.InventorySystem
             return true;
         }
 
+        public void RemoveOne(ItemStack stack)
+        {
+            if (stack.Count <= 1)
+            {
+                Grid.RemoveStack(stack);
+            }
+            else
+            {
+                stack.SetCount(stack.Count - 1);
+            }
+
+            Changed?.Invoke();
+        }
+
         public void Save(PlayerProgress progress)
         {
             progress.InventoryWidth = Grid.Width;

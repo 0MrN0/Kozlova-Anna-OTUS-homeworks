@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Code.Gameplay.CraftingSystem;
 using Code.Gameplay.ItemGrids.Model;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace Code.Core.Data
         public List<InventoryStackProgress> InventoryStacks = new();
         public int InventoryWidth;
         public int InventoryHeight;
-        public List<string> DiscoveredRecipes = new();
+        public List<CraftRecipeId> DiscoveredRecipes = new();
     }
 
     [Serializable]

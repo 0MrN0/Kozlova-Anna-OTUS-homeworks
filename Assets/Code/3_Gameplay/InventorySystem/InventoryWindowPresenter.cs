@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Code.Core.UI.Events;
 using Code.Gameplay.InventorySystem.Model;
@@ -12,6 +13,10 @@ namespace Code.Gameplay.InventorySystem
 {
     public sealed class InventoryWindowPresenter
     {
+        public event Action Opened;
+        public event Action Closed;
+        public event Action<ItemStack> StackDoubleClicked;
+
         public bool IsOpen { get; private set; }
 
         private readonly IInventoryWindowView _view;
@@ -44,6 +49,7 @@ namespace Code.Gameplay.InventorySystem
 
             _gridView = view.GridView;
             _gridView.StackPressed += OnStackPressed;
+            _gridView.StackDoubleClicked += OnStackDoubleClicked;
 
             _drag.Register(_grid, _gridView, new InventoryDragPolicy(_grid));
             _drag.RefreshRequested += RefreshStacks;
@@ -58,6 +64,7 @@ namespace Code.Gameplay.InventorySystem
             RefreshStacks();
             _view.Show();
             _eventBus.RaiseEvent(new WindowOpenedEvent());
+            Opened?.Invoke();
         }
 
         public void Hide()
@@ -67,6 +74,7 @@ namespace Code.Gameplay.InventorySystem
             IsOpen = false;
             _view.Hide();
             _eventBus.RaiseEvent(new WindowClosedEvent());
+            Closed?.Invoke();
         }
 
         public void ResizeGrid(int width, int height)
@@ -92,6 +100,14 @@ namespace Code.Gameplay.InventorySystem
             if (!_stacksById.TryGetValue(stackId, out ItemStack stack)) return;
 
             _drag.BeginDrag(stack, screenPos);
+        }
+
+        private void OnStackDoubleClicked(int stackId)
+        {
+            if (_stacksById.TryGetValue(stackId, out ItemStack stack))
+            {
+                StackDoubleClicked?.Invoke(stack);
+            }
         }
 
         private void OnDragStarted(ItemStack stack)

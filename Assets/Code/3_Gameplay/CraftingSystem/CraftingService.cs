@@ -23,7 +23,7 @@ namespace Code.Gameplay.CraftingSystem
         private readonly InventoryService _inventory;
         private readonly IEventBus _eventBus;
         private readonly ISaveLoadAggregate _saveLoadAggregate;
-        private readonly HashSet<string> _discoveredIds = new();
+        private readonly HashSet<CraftRecipeId> _discoveredIds = new();
 
         public CraftingService(
             CraftingConfig config,
@@ -63,6 +63,38 @@ namespace Code.Gameplay.CraftingSystem
             return _recipes.Where(r => _discoveredIds.Contains(r.Id)).ToList();
         }
 
+        public bool TryAcceptItem(ItemStack source)
+        {
+            if (!Grid.TryFindPlace(source.Config, out Vector2Int anchor, out List<Vector2Int> shape,
+                                   out int rotationIndex))
+            {
+                return false;
+            }
+
+            var placed = new ItemStack(source.Config, 1);
+            placed.SetShape(shape, rotationIndex);
+            Grid.TryPlace(placed, anchor);
+
+            _inventory.RemoveOne(source);
+
+            Changed?.Invoke();
+            return true;
+        }
+
+        public void ReturnToInventory(ItemStack stack)
+        {
+            for (int i = 0; i < stack.Count; i++)
+            {
+                if (!_inventory.TryAddItem(stack.Config.Id))
+                {
+                    return;
+                }
+            }
+
+            Grid.RemoveStack(stack);
+            Changed?.Invoke();
+        }
+
         public bool TryCraft()
         {
             CraftRecipeConfig recipe = FindMatchingRecipe();
@@ -92,7 +124,7 @@ namespace Code.Gameplay.CraftingSystem
         public void Load(PlayerProgress progress)
         {
             _discoveredIds.Clear();
-            foreach (string id in progress.DiscoveredRecipes)
+            foreach (CraftRecipeId id in progress.DiscoveredRecipes)
             {
                 if (_recipes.Any(r => r.Id == id))
                 {

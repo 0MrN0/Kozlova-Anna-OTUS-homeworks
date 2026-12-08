@@ -1,4 +1,5 @@
 using Code.Gameplay;
+using Code.Gameplay.CraftingSystem;
 using Code.Gameplay.InventorySystem;
 using Code.Gameplay.InventorySystem.Model;
 using Code.Gameplay.ItemGrids.Model;
@@ -35,6 +36,10 @@ namespace Code.Infrastructure.Installers
         [SerializeField] private WorldItemView _worldItemPrefab;
         [SerializeField] private WorldItemsLayoutConfig _worldItemsLayout;
 
+        [Header("Crafting")]
+        [SerializeField] private CraftingConfig _craftingConfig;
+        [SerializeField] private CraftRecipeConfig[] _craftRecipeConfigs;
+
         public override void InstallBindings()
         {
             Container.Bind<BattleBalanceConfig>().FromInstance(_balanceConfig).AsSingle();
@@ -45,6 +50,7 @@ namespace Code.Infrastructure.Installers
             UpgradeSystemInstaller.Install(Container, _upgradeCardConfigs);
             InventorySystemInstaller.Install(Container, _inventoryConfig, _itemConfigs);
             WorldItemsInstaller.Install(Container, _worldItemPrefab, _worldItemsLayout);
+            CraftingSystemInstaller.Install(Container, _craftingConfig, _craftRecipeConfigs);
             Container.BindInterfacesAndSelfTo<ProgressApplier>().AsSingle().NonLazy();
         }
     }

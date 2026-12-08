@@ -2545,6 +2545,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9d369e66b3d4e7741a1f3c5a029b0ea3, type: 2}
   _worldItemPrefab: {fileID: 855414176054604662, guid: 64262ca878464414fadc2d7f4771dc03, type: 3}
   _worldItemsLayout: {fileID: 11400000, guid: 100a8ee8b57809b4fa21ea83b805a9ca, type: 2}
+  _craftingConfig: {fileID: 11400000, guid: ec97b7b43d1721c47969c09e69fff964, type: 2}
+  _craftRecipeConfigs:
+  - {fileID: 11400000, guid: d14b29a3d67de2e4f93326e9f176a2fe, type: 2}
+  - {fileID: 11400000, guid: 00c0b503e5a6ef7429fb655a27fdf43d, type: 2}
 --- !u!1001 &9046798964569522266
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2553,6 +2557,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 873376155}
     m_Modifications:
+    - target: {fileID: 1379894039589824594, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1379894039589824594, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1379894039589824594, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1379894039589824594, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1379894039589824594, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1379894039589824594, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3094735089908121179, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_Transition
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5231396290049418604, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -2636,6 +2668,10 @@ PrefabInstance:
     - target: {fileID: 6679897396273495029, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
       propertyPath: m_Name
       value: InventoryWindowView
+      objectReference: {fileID: 0}
+    - target: {fileID: 6679897396273495029, guid: 465e67e01cb33c143b5eb2b77b1533b3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
